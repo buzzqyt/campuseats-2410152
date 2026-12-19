@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { subscribeToVendors } from '../services/vendors.js'
 
 export function useVendors() {
   const [vendors, setVendors] = useState([])
@@ -6,35 +7,24 @@ export function useVendors() {
   const [error, setError] = useState(null)
   const [reloadKey, setReloadKey] = useState(0)
 
-  const reload = useCallback(() => {
+  function reload() {
     setLoading(true)
     setError(null)
-    setReloadKey((key) => key + 1)
-  }, [])
+    setReloadKey((k) => k + 1)
+  }
 
   useEffect(() => {
-    const controller = new AbortController()
-
-    fetch('/api/vendors.json', { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`)
-        return response.json()
-      })
-      .then((data) => {
-        if (!Array.isArray(data)) {
-          throw new Error('Vendor data must be an array.')
-        }
+    const unsubscribe = subscribeToVendors(
+      (data) => {
         setVendors(data)
         setLoading(false)
-      })
-      .catch((fetchError) => {
-        if (fetchError.name !== 'AbortError') {
-          setError(fetchError.message)
-          setLoading(false)
-        }
-      })
-
-    return () => controller.abort()
+      },
+      (err) => {
+        setError(err.message)
+        setLoading(false)
+      },
+    )
+    return unsubscribe
   }, [reloadKey])
 
   return { vendors, loading, error, reload }
