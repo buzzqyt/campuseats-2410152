@@ -32,3 +32,11 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help setting up Firebase authentication, including login and registration pages, protected routes, and auth controls in the header.
 - What I kept, changed or rejected, and why: I added the auth context, provider, hook, error messages, login and registration pages, protected route, and route/header updates. I still need to replace the Firebase config placeholders with my project values.
 - One thing the AI got wrong and how I fixed it: It said the build passed after adding LoginPage, but the page was not routed yet, so the build did not include it. I added the auth routes to App.jsx and ran the build again.
+
+## Week 6
+- Tool(s): Copilot
+- What I asked for: Help implementing vendor applications, admin approval, a vendor dashboard with order and menu management, and Firestore security rules.
+- What I kept, changed or rejected, and why: I added profile roles, the vendor application and approval flow, vendor order and menu management, and rules for users, vendors, menus, and orders.
+- One thing the AI got wrong and how I fixed it: -
+
+
