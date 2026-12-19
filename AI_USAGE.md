@@ -26,3 +26,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: How to add personal feature
 - What I kept, changed or rejected, and why: I added sorting menu items by popularity or price, and saved the selected sort in local storage so it stays selected after refreshing or navigating between vendors.
 - One thing the AI got wrong and how I fixed it: none
+
+## Week 5
+- Tool(s): Copilot
+- What I asked for: Help setting up Firebase authentication, including login and registration pages, protected routes, and auth controls in the header.
+- What I kept, changed or rejected, and why: I added the auth context, provider, hook, error messages, login and registration pages, protected route, and route/header updates. I still need to replace the Firebase config placeholders with my project values.
+- One thing the AI got wrong and how I fixed it: It said the build passed after adding LoginPage, but the page was not routed yet, so the build did not include it. I added the auth routes to App.jsx and ran the build again.
