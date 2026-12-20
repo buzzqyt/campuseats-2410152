@@ -38,7 +38,11 @@ function VendorMenu({ id, sortBy, onSortChange }) {
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
   if (!vendor) return <p className="muted">Vendor not found.</p>
 
-  const items = menu.map((item) => ({ ...item, vendorName: vendor.name }))
+  const items = menu.map((item) => ({
+    ...item,
+    vendorName: vendor.name,
+    vendorOwnerUid: vendor.ownerUid ?? null,
+  }))
 
   return (
     <section>

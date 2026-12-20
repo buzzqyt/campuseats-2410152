@@ -39,4 +39,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I kept, changed or rejected, and why: I added profile roles, the vendor application and approval flow, vendor order and menu management, and rules for users, vendors, menus, and orders.
 - One thing the AI got wrong and how I fixed it: -
 
+## Week 7
+- Tool(s): Copilot
+- What I asked for: Add popularity editing to the vendor dashboard and prevent students from changing popularity.
+- What I kept, changed or rejected, and why: I added a dashboard control for popularity and a Firestore rule that permits only the shop owner to update it. I tested the rule in the Firestore emulator and published it.
+- One thing the AI got wrong and how I fixed it: -
+
 

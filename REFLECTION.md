@@ -42,3 +42,32 @@ const menuQuery = sortBy === 'price-low'
   : sortBy === 'price-high'
     ? query(menuCollection, orderBy('price', 'desc'))
     : query(menuCollection, orderBy('popularity', 'desc'))
+
+# Week 7
+1. Copy one rule from your firestore.rules (the order or the
+menu rule) and explain it line by line: who is allowed, and which
+condition stops everyone else.
+- Rule from `firestore.rules`:
+  ```text
+  allow update: if ownsVendor(vendorId)
+    || (
+      isAdmin()
+      && !request.resource.data.diff(resource.data).affectedKeys()
+        .hasAny(['popularity'])
+    );
+  ```
+- `ownsVendor(vendorId)` allows the signed-in stall owner to update the menu item, including popularity.
+- `||` means the admin condition is an alternative; `isAdmin()` checks that the user is an admin.
+- `diff(...).affectedKeys()` finds changed fields, and `!hasAny(['popularity'])` means admins may update only when popularity is unchanged.
+- Everyone else is denied because they are neither the stall owner nor an admin; admins are also denied if they change popularity.
+
+2. For users, vendors, menu and orders: who can read and who
+can write each one, according to your rules?
+- **Users:** A user can read their own profile; admins can read all profiles. Users can create their own profile with the `student` role and update it without changing their role. Only admins can delete profiles or change roles.
+- **Vendors:** Anyone can read approved vendors; admins and the vendor owner can also read unapproved vendors. Admins can create, update, or delete vendors. A signed-in owner can create their own unapproved vendor and update it without changing its owner or approval status.
+- **Menu:** Anyone can read menu items. Admins or the vendor owner can create or delete items. The vendor owner can update items; admins can update them only if they do not change `popularity`.
+- **Orders:** Signed-in students can read their own orders, vendor owners can read orders for their stalls, and admins can read all orders. A student can create their own `Received` order if its vendor owner matches the vendor. Vendor owners can update only `status`; students can update only `pickupTime` while the order is `Received`, and can delete only their own `Received` orders. Admins have read access but no order write access.
+
+3. Why is hiding the vendor buttons in React not enough to stop a
+student changing a menu price? What actually stops it?
+- Hiding the vendor buttons only changes what React displays. A student can still use browser tools or call Firestore directly to try changing the price. Firestore Security Rules check every database request on the server, regardless of what the page shows. For a menu update, the rules require the signed-in user to own the stall, or be an admin who does not change popularity. A student meets neither condition, so Firestore rejects the write.
