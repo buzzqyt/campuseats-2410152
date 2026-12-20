@@ -71,3 +71,25 @@ can write each one, according to your rules?
 3. Why is hiding the vendor buttons in React not enough to stop a
 student changing a menu price? What actually stops it?
 - Hiding the vendor buttons only changes what React displays. A student can still use browser tools or call Firestore directly to try changing the price. Firestore Security Rules check every database request on the server, regardless of what the page shows. For a menu update, the rules require the signed-in user to own the stall, or be an admin who does not change popularity. A student meets neither condition, so Firestore rejects the write.
+
+# Week 8
+1. List your tests (at least 3). For each: what it checks, and what
+bug it would catch.
+- The checkout tests check valid, missing, and out-of-hours values. It catches invalid orders being accepted or valid times being rejected.
+- The MenuItemCard tests check its display, add-to-cart callback and sold-out button. They catch rendering and cart-action regressions.
+- The ProtectedRoute tests check guest redirects and signed-in access. It catches private pages being exposed to guests.
+- The sorting tests check ascending price, descending popularity and input immutability, where it also catch incorrect ordering or mutation.
+
+2. Your deployment: the steps you ran, your live URL, and one
+problem you hit (e.g. 404 on refresh) with its fix.
+- I ran `npm run deploy`, which builds the app and deploys Hosting and Firestore rules.
+- The live URL is https://campuseats-2410152.web.app.
+- However, there is a problem on the direct-route refreshes.
+- I fixed direct-route refreshes by adding a rewrite from `**` to `/index.html`, `/orders` then loaded and redirected guests to login.
+
+3. One decision from Weeks 5–8 you would make differently now,
+and why
+- I would write and test Firestore rules earlier, because hiding controls in React does not prevent direct database requests. 
+- I would also define who can read and write each collection before building its controls. 
+- Then, I would test both allowed and denied cases in the emulator before deploying. 
+- This would catch access-control gaps earlier and avoid relying on the UI for security.
