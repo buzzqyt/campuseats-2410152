@@ -5,7 +5,6 @@ import {
   doc,
   getDocs,
   onSnapshot,
-  orderBy,
   query,
   serverTimestamp,
   setDoc,
@@ -14,6 +13,7 @@ import {
   writeBatch,
 } from 'firebase/firestore'
 import { db } from '../firebase.js'
+import { sortMenuItems } from '../features.js'
 
 const list = (snapshot) =>
   snapshot.docs.map((document) => ({ id: document.id, ...document.data() }))
@@ -91,16 +91,13 @@ export function subscribeToVendor(vendorId, onData, onError) {
 // Menus are a subcollection: vendors/{vendorId}/menu/{itemId}
 export function subscribeToMenu(vendorId, sortBy, onData, onError) {
   const menuCollection = collection(db, 'vendors', vendorId, 'menu')
-  const menuQuery = sortBy === 'price-low'
-    ? query(menuCollection, orderBy('price'))
-    : sortBy === 'price-high'
-      ? query(menuCollection, orderBy('price', 'desc'))
-      : query(menuCollection, orderBy('popularity', 'desc'))
 
   return onSnapshot(
-    menuQuery,
-    (snapshot) =>
-      onData(snapshot.docs.map((d) => ({ id: d.id, vendorId, ...d.data() }))),
+    menuCollection,
+    (snapshot) => {
+      const items = snapshot.docs.map((d) => ({ id: d.id, vendorId, ...d.data() }))
+      onData(sortMenuItems(items, sortBy))
+    },
     onError,
   )
 }
